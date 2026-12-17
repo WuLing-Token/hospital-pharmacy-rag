@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pharmacy-rag-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/pharmacy_rag?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:pharmacy123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        dialect: org.hibernate.dialect.MySQLDialect
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:HospitalPharmacyRagSystemSecretKey2026ForGraduationProjectMin256Bits}
+    expiration-hours: ${JWT_EXPIRATION_HOURS:24}
+  ai-service:
+    url: ${AI_SERVICE_URL:http://localhost:8001}
+  internal-sync-token: ${INTERNAL_SYNC_TOKEN:pharmacy-internal-sync-token}

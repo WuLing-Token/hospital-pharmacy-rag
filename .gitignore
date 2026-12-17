@@ -1,0 +1,33 @@
+# 环境变量与密钥
+.env
+.env.local
+
+# Python / AI 服务
+ai-service/.venv/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Java / Spring Boot 后端
+backend/target/
+backend/data/
+*.jar
+*.war
+*.class
+
+# Node / 前端构建产物
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/package-lock.json
+frontend/pnpm-lock.yaml
+*.tsbuildinfo
+
+# IDE 与系统临时文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
